@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb088"/>
+      <stop offset="52%" stop-color="#ff8aa8"/>
+      <stop offset="100%" stop-color="#b8a4d4"/>
+    </linearGradient>
+    <linearGradient id="shieldGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#sbGrad)"/>
+  <rect x="34" y="34" width="444" height="220" rx="102" fill="url(#shieldGlow)"/>
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="none" stroke="#2d2438" stroke-width="18"/>
+  <!-- Bold SB Monogram -->
+  <text x="246" y="328" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="800" font-size="228" letter-spacing="-10" fill="#2d2438">SB</text>
+  <!-- QA Verified Check Badge -->
+  <circle cx="404" cy="112" r="54" fill="#2d2438"/>
+  <circle cx="404" cy="112" r="42" fill="#a8e0d4"/>
+  <path d="M384 113 L398 127 L426 97" fill="none" stroke="#2d2438" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

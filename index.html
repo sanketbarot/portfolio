@@ -11,16 +11,31 @@
     <meta name="color-scheme" content="light">
 
     <!-- ====================================================
+         FAVICONS & TITLE LOGO
+         ==================================================== -->
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffb088">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+
+    <!-- ====================================================
          PRIMARY SEO
          ==================================================== -->
-    <title>Sanket Brahmbhatt - QA Manual Tester | Bug Hunter | Portfolio</title>
-    <meta name="title" content="Sanket Brahmbhatt - QA Manual Tester | Bug Hunter | Portfolio">
-    <meta name="description" content="Sanket Brahmbhatt - Experienced QA Manual Tester from Ahmedabad with 3+ years expertise in Web, Mobile & API Testing. 500+ bugs found, 1000+ test cases written. Available for hire!">
-    <meta name="keywords" content="Sanket Brahmbhatt, QA Tester, Manual Tester, Software Tester, QA Engineer Ahmedabad, Bug Hunter, API Testing, Mobile Testing, Postman, Jira, Selenium, Test Automation, Quality Assurance, Web Testing, Software Testing India">
+    <title>Sanket Brahmbhatt — QA Manual Tester | Bug Hunter | API & Mobile Testing</title>
+    <meta name="title" content="Sanket Brahmbhatt — QA Manual Tester | Bug Hunter | API & Mobile Testing">
+    <meta name="description" content="Sanket Brahmbhatt is an experienced QA Manual Tester in Ahmedabad, India with 3+ years of expertise in Web, Mobile & API Testing. 500+ bugs found, 1000+ test cases written. Available for hire.">
+    <meta name="keywords" content="Sanket Brahmbhatt, Sanket QA, QA Manual Tester, Manual Tester Ahmedabad, Software Tester India, QA Engineer, Bug Hunter, API Testing, Mobile Testing, Postman, Jira, MySQL, Swagger, Quality Assurance Portfolio">
     <meta name="author" content="Sanket Brahmbhatt">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
     <meta name="language" content="English">
+    <meta name="geo.region" content="IN-GJ">
+    <meta name="geo.placename" content="Ahmedabad, Gujarat, India">
+    <meta name="revisit-after" content="7 days">
 
     <!-- ====================================================
          CANONICAL URL
@@ -37,6 +52,7 @@
     <meta property="og:image" content="https://sanket.aitoolcor.com/assets/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sanket Brahmbhatt — QA Manual Tester Portfolio">
     <meta property="og:site_name" content="Sanket Brahmbhatt Portfolio">
     <meta property="og:locale" content="en_US">
 
@@ -45,9 +61,10 @@
          ==================================================== -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://sanket.aitoolcor.com/">
-    <meta name="twitter:title" content="Sanket Brahmbhatt - QA Manual Tester | Bug Hunter">
+    <meta name="twitter:title" content="Sanket Brahmbhatt — QA Manual Tester | Bug Hunter">
     <meta name="twitter:description" content="3+ years QA expertise. 500+ bugs found. Web, Mobile & API testing specialist from Ahmedabad, India.">
     <meta name="twitter:image" content="https://sanket.aitoolcor.com/assets/og-image.jpg">
+    <meta name="twitter:image:alt" content="Sanket Brahmbhatt — QA Manual Tester Portfolio">
 
    
 
@@ -75,10 +92,6 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="main.css">
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-        <meta http-equiv="Pragma" content="no-cache">
-        <meta http-equiv="Expires" content="0">
-
          <!-- ========== GOOGLE ANALYTICS ========== -->
     <!-- FIX: moved gtag config inline to avoid extra round-trip -->
     <script>
@@ -90,32 +103,106 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QVFKTFQF4T"></script>
 
     <!-- ====================================================
-         STRUCTURED DATA (Schema.org for Google)
+         STRUCTURED DATA (Schema.org Rich Results for Google)
          ==================================================== -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Sanket Brahmbhatt",
-        "url": "https://sanket.aitoolcor.com",
-        "image": "https://sanket.aitoolcor.com/assets/og-image.jpg",
-        "jobTitle": "QA Manual Tester",
-        "worksFor": {
-            "@type": "Organization",
-            "name": "PhiBonacci Solutions Pvt. Ltd."
-        },
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Ahmedabad",
-            "addressRegion": "Gujarat",
-            "addressCountry": "India"
-        },
-        "email": "sanketbarot3901@gmail.com",
-        "telephone": "+91-7487980840",
-        "sameAs": [
-            "https://www.linkedin.com/in/sanket-brahmbhatt-03705b227/",
-            "https://github.com/sanketbarot",
-            "https://wa.me/917487980840"
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://sanket.aitoolcor.com/#website",
+                "url": "https://sanket.aitoolcor.com/",
+                "name": "Sanket Brahmbhatt — QA Manual Tester Portfolio",
+                "alternateName": ["Sanket QA", "Sanket Brahmbhatt Portfolio"],
+                "inLanguage": "en-US"
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": "https://sanket.aitoolcor.com/#profilepage",
+                "url": "https://sanket.aitoolcor.com/",
+                "name": "Sanket Brahmbhatt — QA Manual Tester | Bug Hunter",
+                "isPartOf": { "@id": "https://sanket.aitoolcor.com/#website" },
+                "mainEntity": { "@id": "https://sanket.aitoolcor.com/#person" },
+                "dateModified": "2026-12-14"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://sanket.aitoolcor.com/#person",
+                "name": "Sanket Brahmbhatt",
+                "url": "https://sanket.aitoolcor.com/",
+                "image": "https://sanket.aitoolcor.com/assets/og-image.jpg",
+                "description": "QA Manual Tester and Bug Hunter with 3+ years of experience in Web, Mobile, and API Testing across Forex, E-Learning, and Telecom domains.",
+                "jobTitle": "QA Manual Tester",
+                "hasOccupation": {
+                    "@type": "Occupation",
+                    "name": "QA Manual Tester",
+                    "occupationLocation": {
+                        "@type": "City",
+                        "name": "Ahmedabad"
+                    },
+                    "skills": "Manual Testing, API Testing, Mobile Testing, Jira, Postman, MySQL, Swagger, Regression Testing, UAT"
+                },
+                "knowsAbout": [
+                    "Manual Testing",
+                    "API Testing",
+                    "Postman",
+                    "Jira",
+                    "MySQL",
+                    "Swagger",
+                    "Mobile App Testing",
+                    "Regression Testing",
+                    "Cross-Browser Testing",
+                    "User Acceptance Testing"
+                ],
+                "worksFor": {
+                    "@type": "Organization",
+                    "name": "PhiBonacci Solutions Pvt. Ltd."
+                },
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Ahmedabad",
+                    "addressRegion": "Gujarat",
+                    "addressCountry": "IN"
+                },
+                "email": "mailto:sanketbarot3901@gmail.com",
+                "telephone": "+91-7487980840",
+                "sameAs": [
+                    "https://www.linkedin.com/in/sanket-brahmbhatt-03705b227/",
+                    "https://github.com/sanketbarot",
+                    "https://wa.me/917487980840"
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://sanket.aitoolcor.com/#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Are you available for remote work?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes! I'm open to remote, hybrid, and on-site opportunities."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What's your notice period?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "I can join immediately for the right opportunity!"
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Do you take freelance projects?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Absolutely! I take on short-term QA contracts and consultations."
+                        }
+                    }
+                ]
+            }
         ]
     }
     </script>
@@ -128,7 +215,9 @@
     <!-- Page Loader -->
     <div class="page-loader" id="pageLoader">
         <div class="loader-content">
-            <div class="loader-logo">⚡</div>
+            <div class="loader-logo">
+                <img src="assets/favicon/favicon.svg" alt="SB Logo" width="64" height="64">
+            </div>
             <div class="loader-text">SANKET</div>
             <div class="loader-bar"><div class="loader-progress"></div></div>
         </div>
@@ -183,7 +272,9 @@
         <!-- Main Navbar -->
         <div class="nav-pill">
             <a href="#home" class="nav-brand">
-                <span class="brand-emoji">⚡</span>
+                <span class="brand-emoji">
+                    <img src="assets/favicon/favicon.svg" alt="Sanket Brahmbhatt Logo" class="brand-svg-logo" width="38" height="38">
+                </span>
                 <div class="brand-text">
                     <strong>Sanket</strong>
                     <small>QA Engineer • 3+ yrs</small>
@@ -201,7 +292,7 @@
             </ul>
             <div class="nav-divider"></div>
             <div class="nav-actions">
-                <button class="nav-icon-btn" id="searchBtn" aria-label="Search">
+                <button class="nav-icon-btn" id="searchBtn" aria-label="Quick Search (Ctrl+K)" title="Quick Search (Ctrl+K)">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
                 <a href="assets/resume/Sanket_Resume.pdf" download="Sanket_Brahmbhatt_Resume.pdf" class="nav-cta">
@@ -299,23 +390,32 @@
 
             <!-- Hero Bottom Widgets -->
             <div class="hero-widgets">
-                <!-- Terminal Card -->
-                <div class="terminal-card">
+                <!-- Interactive QA Terminal Card -->
+                <div class="terminal-card" id="qaTerminal">
                     <div class="terminal-header">
                         <div class="terminal-buttons">
                             <span></span><span></span><span></span>
                         </div>
-                        <span class="terminal-title">sanket@qa-tester ~ </span>
+                        <span class="terminal-title">sanket@qa-tester ~ interactive</span>
+                        <div class="terminal-chips" aria-label="Quick terminal commands">
+                            <button type="button" class="t-chip" data-cmd="run-tests">run-tests</button>
+                            <button type="button" class="t-chip" data-cmd="skills">skills</button>
+                            <button type="button" class="t-chip" data-cmd="projects">projects</button>
+                            <button type="button" class="t-chip" data-cmd="clear">clear</button>
+                        </div>
                     </div>
-                    <div class="terminal-body">
+                    <div class="terminal-body" id="terminalBody">
                         <p class="t-line"><span class="t-prompt">$</span> whoami</p>
-                        <p class="t-out">Sanket Brahmbhatt - QA Engineer</p>
+                        <p class="t-out">Sanket Brahmbhatt - QA Engineer (3+ yrs)</p>
                         <p class="t-line"><span class="t-prompt">$</span> status</p>
                         <p class="t-out t-green">✓ Available for new projects</p>
                         <p class="t-line"><span class="t-prompt">$</span> bugs_found</p>
                         <p class="t-out t-orange">500+ critical bugs squashed 🐛</p>
-                        <p class="t-line t-blink"><span class="t-prompt">$</span> <span class="t-cursor">_</span></p>
                     </div>
+                    <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+                        <span class="t-prompt">$</span>
+                        <input type="text" id="terminalInput" placeholder="Type 'help', 'run-tests', 'skills', 'contact'..." aria-label="Interactive QA terminal command input">
+                    </form>
                 </div>
 
                 <!-- Quick Stats Highlight -->
@@ -1016,6 +1116,9 @@
                         <div class="proj-pills">
                             <span>Web</span><span>Android</span><span>iOS</span><span>API</span>
                         </div>
+                        <button type="button" class="proj-case-btn" data-project="forex">
+                            <i class="fa-solid fa-microscope"></i> View QA Case Study
+                        </button>
                     </div>
                 </div>
 
@@ -1044,6 +1147,9 @@
                         <div class="proj-pills">
                             <span>Web</span><span>Responsive</span><span>UAT</span>
                         </div>
+                        <button type="button" class="proj-case-btn" data-project="elearning">
+                            <i class="fa-solid fa-microscope"></i> View QA Case Study
+                        </button>
                     </div>
                 </div>
 
@@ -1072,6 +1178,9 @@
                         <div class="proj-pills">
                             <span>Web</span><span>Android</span><span>Data</span>
                         </div>
+                        <button type="button" class="proj-case-btn" data-project="telecom">
+                            <i class="fa-solid fa-microscope"></i> View QA Case Study
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1147,6 +1256,9 @@
                         
                         <!-- ✅ Spam protection (honeypot - hidden from users) -->
                         <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
+
+                        <!-- ✅ Selected inquiry checkboxes synced via JS -->
+                        <input type="hidden" name="inquiry_type" id="inquiryTypeInput" value="General Inquiry">
 
                         <input type="text" name="name" placeholder="Your name" required>
                         <input type="email" name="email" placeholder="Your email" required>
@@ -1375,6 +1487,36 @@
     <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
         <i class="fa-solid fa-arrow-up"></i>
     </button>
+
+    <!-- ============ COMMAND PALETTE MODAL (Ctrl+K) ============ -->
+    <div class="adv-modal-backdrop" id="cmdModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cmdInput">
+        <div class="cmd-palette">
+            <div class="cmd-search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="cmdInput" placeholder="Search sections, skills, projects, or actions..." autocomplete="off">
+                <kbd class="cmd-kbd">ESC</kbd>
+            </div>
+            <div class="cmd-results" id="cmdResults"></div>
+            <div class="cmd-footer">
+                <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+                <span><kbd>↵</kbd> Select</span>
+                <span><kbd>Ctrl+K</kbd> Toggle</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ QA CASE STUDY MODAL ============ -->
+    <div class="adv-modal-backdrop" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+        <div class="case-modal-card">
+            <button type="button" class="case-close-btn" id="caseCloseBtn" aria-label="Close case study">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="caseModalContent"></div>
+        </div>
+    </div>
+
+    <!-- ============ TOAST CONTAINER ============ -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>

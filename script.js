@@ -322,6 +322,13 @@ if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
+        // Sync "What do you need?" checkboxes outside the form into hidden input
+        const inquiryInput = document.getElementById('inquiryTypeInput');
+        if (inquiryInput) {
+            const checkedNeeds = qsa('input[name="need"]:checked').map(cb => cb.value);
+            inquiryInput.value = checkedNeeds.length > 0 ? checkedNeeds.join(', ') : 'General Inquiry';
+        }
+
         const btn      = contactForm.querySelector('[type="submit"]');
         const origHTML = btn ? btn.innerHTML : '';
         const formData = new FormData(contactForm);
@@ -571,28 +578,364 @@ if (pftBtns.length > 0 && projCards.length > 0) {
 
 
 /* ============================================================
-   19. SEARCH BUTTON (quick section jump)
+   19. TOAST NOTIFICATIONS
    ============================================================ */
-const searchBtn = document.getElementById('searchBtn');
+function showToast(message, icon = 'fa-circle-check') {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = 'toast-item';
+    toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+    }, 2800);
+}
+
+
+/* ============================================================
+   20. COMMAND PALETTE / QUICK SEARCH (Ctrl+K / Search Button)
+   ============================================================ */
+const searchBtn  = document.getElementById('searchBtn');
+const cmdModal   = document.getElementById('cmdModal');
+const cmdInput   = document.getElementById('cmdInput');
+const cmdResults = document.getElementById('cmdResults');
+
+const commandItems = [
+    { title: 'Home', sub: 'Hero, live QA terminal & stats', badge: 'Section', icon: 'fa-house', action: () => scrollToSection('home') },
+    { title: 'About Me', sub: 'Background, ID card & quick facts', badge: 'Section', icon: 'fa-user', action: () => scrollToSection('about') },
+    { title: 'Skills & Toolkit', sub: 'Manual, API, Mobile, Jira, Postman, MySQL', badge: 'Section', icon: 'fa-bolt', action: () => scrollToSection('skills') },
+    { title: 'Work Experience', sub: 'PhiBonacci Solutions & QA journey', badge: 'Section', icon: 'fa-briefcase', action: () => scrollToSection('experience') },
+    { title: 'Education & Growth', sub: 'Academic roadmap & learning tracker', badge: 'Section', icon: 'fa-graduation-cap', action: () => scrollToSection('education') },
+    { title: 'Projects Tested', sub: 'Forex, E-Learning & Telecom QA case studies', badge: 'Section', icon: 'fa-folder-open', action: () => scrollToSection('projects') },
+    { title: 'Contact Sanket', sub: 'Send a message, WhatsApp or email', badge: 'Section', icon: 'fa-paper-plane', action: () => scrollToSection('contact') },
+    { title: 'Download Resume (PDF)', sub: 'Sanket_Brahmbhatt_Resume.pdf', badge: 'Action', icon: 'fa-file-arrow-down', action: () => {
+        const a = document.createElement('a');
+        a.href = 'assets/resume/Sanket_Resume.pdf';
+        a.download = 'Sanket_Brahmbhatt_Resume.pdf';
+        a.click();
+        showToast('Downloading Resume PDF...', 'fa-download');
+    }},
+    { title: 'Copy Email Address', sub: 'sanketbarot3901@gmail.com', badge: 'Action', icon: 'fa-copy', action: () => {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText('sanketbarot3901@gmail.com');
+            showToast('Email copied to clipboard!', 'fa-copy');
+        }
+    }}
+];
+
+function scrollToSection(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const navHeight = navbar ? navbar.offsetHeight : 100;
+    const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
+    window.scrollTo({ top, behavior: 'smooth' });
+}
+
+let cmdSelectedIndex = 0;
+let filteredCmds = [...commandItems];
+
+function renderCmdResults(query = '') {
+    if (!cmdResults) return;
+    const q = query.trim().toLowerCase();
+    filteredCmds = q
+        ? commandItems.filter(item =>
+            item.title.toLowerCase().includes(q) ||
+            item.sub.toLowerCase().includes(q) ||
+            item.badge.toLowerCase().includes(q))
+        : [...commandItems];
+
+    cmdSelectedIndex = 0;
+
+    if (filteredCmds.length === 0) {
+        cmdResults.innerHTML = '<div class="cmd-empty">No matching sections or actions found.</div>';
+        return;
+    }
+
+    cmdResults.innerHTML = filteredCmds.map((item, idx) => `
+        <button type="button" class="cmd-item ${idx === 0 ? 'selected' : ''}" data-cmd-idx="${idx}">
+            <div class="cmd-item-left">
+                <span class="cmd-item-icon"><i class="fa-solid ${item.icon}"></i></span>
+                <div>
+                    <span class="cmd-item-title">${item.title}</span>
+                    <span class="cmd-item-sub">${item.sub}</span>
+                </div>
+            </div>
+            <span class="cmd-item-badge">${item.badge}</span>
+        </button>
+    `).join('');
+
+    qsa('.cmd-item', cmdResults).forEach(btn => {
+        btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-cmd-idx'), 10);
+            executeCmd(idx);
+        });
+    });
+}
+
+function executeCmd(idx) {
+    const item = filteredCmds[idx];
+    if (!item) return;
+    closeCmdModal();
+    item.action();
+}
+
+function openCmdModal() {
+    if (!cmdModal) return;
+    cmdModal.classList.add('open');
+    cmdModal.setAttribute('aria-hidden', 'false');
+    renderCmdResults('');
+    if (cmdInput) {
+        cmdInput.value = '';
+        setTimeout(() => cmdInput.focus(), 40);
+    }
+}
+
+function closeCmdModal() {
+    if (!cmdModal) return;
+    cmdModal.classList.remove('open');
+    cmdModal.setAttribute('aria-hidden', 'true');
+}
 
 if (searchBtn) {
-    searchBtn.addEventListener('click', () => {
-        const query = prompt('🔍 Jump to a section:\nhome · about · skills · experience · education · projects · contact');
-        if (!query) return;
+    searchBtn.addEventListener('click', openCmdModal);
+}
 
-        const sectionNames = ['home', 'about', 'skills', 'experience', 'education', 'projects', 'contact'];
-        const match = sectionNames.find(s => s.startsWith(query.trim().toLowerCase()));
+if (cmdModal) {
+    cmdModal.addEventListener('click', (e) => {
+        if (e.target === cmdModal) closeCmdModal();
+    });
+}
 
-        if (match) {
-            const target = document.getElementById(match);
-            if (target) {
-                const navHeight = navbar ? navbar.offsetHeight : 100;
-                const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
-                window.scrollTo({ top, behavior: 'smooth' });
-            }
-        } else {
-            alert('❌ No section found.\nTry: home, about, skills, experience, education, projects, contact');
+if (cmdInput) {
+    cmdInput.addEventListener('input', (e) => renderCmdResults(e.target.value));
+    cmdInput.addEventListener('keydown', (e) => {
+        if (filteredCmds.length === 0) return;
+        const items = qsa('.cmd-item', cmdResults);
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            cmdSelectedIndex = (cmdSelectedIndex + 1) % filteredCmds.length;
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            cmdSelectedIndex = (cmdSelectedIndex - 1 + filteredCmds.length) % filteredCmds.length;
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            executeCmd(cmdSelectedIndex);
+            return;
         }
+        items.forEach((el, i) => el.classList.toggle('selected', i === cmdSelectedIndex));
+        if (items[cmdSelectedIndex]) {
+            items[cmdSelectedIndex].scrollIntoView({ block: 'nearest' });
+        }
+    });
+}
+
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdModal && cmdModal.classList.contains('open')) {
+            closeCmdModal();
+        } else {
+            openCmdModal();
+        }
+    } else if (e.key === 'Escape') {
+        closeCmdModal();
+        closeCaseModal();
+    }
+});
+
+
+/* ============================================================
+   22. INTERACTIVE QA TERMINAL
+   ============================================================ */
+const terminalForm  = document.getElementById('terminalForm');
+const terminalInput = document.getElementById('terminalInput');
+const terminalBody  = document.getElementById('terminalBody');
+
+function appendTerminalLine(text, cls = 't-out') {
+    if (!terminalBody) return;
+    const p = document.createElement('p');
+    p.className = cls;
+    p.textContent = text;
+    terminalBody.appendChild(p);
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+}
+
+function runTerminalCommand(rawCmd) {
+    const cmd = rawCmd.trim().toLowerCase();
+    if (!cmd || !terminalBody) return;
+
+    const cmdLine = document.createElement('p');
+    cmdLine.className = 't-line';
+    cmdLine.innerHTML = `<span class="t-prompt">$</span> ${cmd.replace(/</g, '&lt;')}`;
+    terminalBody.appendChild(cmdLine);
+
+    switch (cmd) {
+        case 'help':
+            appendTerminalLine('Commands: whoami, skills, projects, run-tests, contact, clear', 't-info');
+            break;
+        case 'whoami':
+            appendTerminalLine('Sanket Brahmbhatt — QA Manual Tester (3+ yrs, Ahmedabad, IN)', 't-out');
+            break;
+        case 'skills':
+            appendTerminalLine('Manual QA • API (Postman/Swagger) • Mobile (iOS/Android) • Jira • MySQL', 't-purple');
+            break;
+        case 'projects':
+            appendTerminalLine('1. Forex Trading App (150+ bugs) | 2. E-Learning (200+ bugs) | 3. Telecom (100+ bugs)', 't-orange');
+            break;
+        case 'contact':
+            appendTerminalLine('Email: sanketbarot3901@gmail.com | Phone: +91 7487980840', 't-green');
+            break;
+        case 'run-tests':
+            appendTerminalLine('▶ Running QA Smoke & Regression Suite...', 't-info');
+            setTimeout(() => appendTerminalLine('  ✓ [API] Postman Auth & Payment endpoints — 24/24 passed', 't-green'), 280);
+            setTimeout(() => appendTerminalLine('  ✓ [WEB] Cross-browser responsive checks — 18/18 passed', 't-green'), 560);
+            setTimeout(() => appendTerminalLine('  ✓ [MOBILE] Android & iOS UAT flows — 15/15 passed (0 blockers)', 't-green'), 840);
+            break;
+        case 'clear':
+            terminalBody.innerHTML = '';
+            break;
+        default:
+            appendTerminalLine(`Command not found: "${cmd}". Type "help" for commands.`, 't-orange');
+    }
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+}
+
+if (terminalForm && terminalInput) {
+    terminalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runTerminalCommand(terminalInput.value);
+        terminalInput.value = '';
+    });
+}
+
+qsa('.t-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+        const cmd = chip.getAttribute('data-cmd');
+        if (cmd) runTerminalCommand(cmd);
+    });
+});
+
+
+/* ============================================================
+   23. QA CASE STUDY MODAL
+   ============================================================ */
+const caseModal        = document.getElementById('caseModal');
+const caseModalContent = document.getElementById('caseModalContent');
+const caseCloseBtn     = document.getElementById('caseCloseBtn');
+
+const caseStudies = {
+    forex: {
+        badge: 'FINTECH • WEB, MOBILE & API',
+        title: 'Forex Trading Application',
+        subtitle: 'End-to-end manual, API, and cross-platform QA for real-time trading & payment workflows.',
+        metrics: [
+            { val: '150+', label: 'Bugs Caught' },
+            { val: '300+', label: 'Test Cases' },
+            { val: '6', label: 'Clean Releases' }
+        ],
+        severity: { crit: 22, maj: 48, min: 30 },
+        findings: [
+            'Validated real-time WebSocket rate updates & order execution edge cases under network throttling.',
+            'Tested REST APIs in Postman & Swagger for deposit, withdrawal, and KYC verification flows.',
+            'Verified cross-device UI parity across Android, iOS, and desktop Chrome/Safari.'
+        ]
+    },
+    elearning: {
+        badge: 'EDTECH • WEB & UAT',
+        title: 'E-Learning Platform',
+        subtitle: 'Comprehensive functional, payment gateway, and multimedia regression testing.',
+        metrics: [
+            { val: '200+', label: 'Bugs Caught' },
+            { val: '400+', label: 'Test Cases' },
+            { val: '99.2%', label: 'UAT Pass Rate' }
+        ],
+        severity: { crit: 18, maj: 52, min: 30 },
+        findings: [
+            'Executed end-to-end checkout & payment gateway failure/retry scenarios to prevent duplicate charges.',
+            'Tested adaptive video playback, quiz timers, and progress persistence across browser sessions.',
+            'Managed sprint bug lifecycles and UAT sign-offs in Jira & ClickUp.'
+        ]
+    },
+    telecom: {
+        badge: 'TELECOM • WEB, ANDROID & DATA',
+        title: 'Telecom Service App',
+        subtitle: 'Recharge, billing accuracy, and MySQL database validation across high-volume plans.',
+        metrics: [
+            { val: '100+', label: 'Bugs Caught' },
+            { val: '250+', label: 'Test Cases' },
+            { val: '100%', label: 'Billing Accuracy' }
+        ],
+        severity: { crit: 25, maj: 45, min: 30 },
+        findings: [
+            'Wrote MySQL queries to verify recharge deductions, plan validity dates, and invoice totals.',
+            'Tested promo-code stacking, plan upgrade/downgrade edge cases, and API error handling.',
+            'Performed regression suites prior to major Android & Web production releases.'
+        ]
+    }
+};
+
+function openCaseModal(key) {
+    const data = caseStudies[key];
+    if (!data || !caseModal || !caseModalContent) return;
+
+    caseModalContent.innerHTML = `
+        <span class="case-badge">${data.badge}</span>
+        <h3 id="caseModalTitle">${data.title}</h3>
+        <p class="case-subtitle">${data.subtitle}</p>
+        <div class="case-metrics-grid">
+            ${data.metrics.map(m => `
+                <div class="case-metric-box">
+                    <strong>${m.val}</strong>
+                    <span>${m.label}</span>
+                </div>
+            `).join('')}
+        </div>
+        <div class="case-section-title">Bug Severity Distribution</div>
+        <div class="severity-bar" role="img" aria-label="Critical ${data.severity.crit}%, Major ${data.severity.maj}%, Minor ${data.severity.min}%">
+            <div class="sev-crit" style="width:${data.severity.crit}%"></div>
+            <div class="sev-maj" style="width:${data.severity.maj}%"></div>
+            <div class="sev-min" style="width:${data.severity.min}%"></div>
+        </div>
+        <div class="severity-legend">
+            <span class="sev-dot-crit">Critical (${data.severity.crit}%)</span>
+            <span class="sev-dot-maj">Major (${data.severity.maj}%)</span>
+            <span class="sev-dot-min">Minor (${data.severity.min}%)</span>
+        </div>
+        <div class="case-section-title">Key QA Highlights</div>
+        <ul class="case-findings">
+            ${data.findings.map(f => `<li>${f}</li>`).join('')}
+        </ul>
+    `;
+
+    caseModal.classList.add('open');
+    caseModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeCaseModal() {
+    if (!caseModal) return;
+    caseModal.classList.remove('open');
+    caseModal.setAttribute('aria-hidden', 'true');
+}
+
+qsa('.proj-case-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        openCaseModal(btn.getAttribute('data-project'));
+    });
+});
+
+if (caseCloseBtn) {
+    caseCloseBtn.addEventListener('click', closeCaseModal);
+}
+
+if (caseModal) {
+    caseModal.addEventListener('click', (e) => {
+        if (e.target === caseModal) closeCaseModal();
     });
 }
 
