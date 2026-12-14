@@ -648,7 +648,12 @@ body {
         font-size: 1.5rem;
     }
     .exp-flip-card {
-        padding: 24px 20px;
+        padding: 56px 20px 24px;
+    }
+    .exp-ribbon {
+        top: 14px;
+        font-size: 0.68rem;
+        padding: 5px 14px;
     }
     .exp-flip-card h3 {
         font-size: 1.15rem;
@@ -1082,7 +1087,7 @@ body {
         font-size: 1.3rem;
     }
     .exp-flip-card {
-        padding: 20px 16px;
+        padding: 54px 16px 20px;
     }
     .exp-flip-card h3 {
         font-size: 1.1rem;
@@ -1783,5 +1788,220 @@ body, .nav-pill, .hero-main, .proj-creative, .envelope-card,
     }
     .terminal-chips {
         margin-left: 0;
+    }
+}
+
+
+/* ============================================================
+   MODERN BENTO & NEO-GLASSMORPHISM THEME + LAYOUT UPGRADE
+   ============================================================ */
+:root {
+    --bg-main: #fbf9f7;
+    --bg-soft: #f5f1ec;
+    --bg-card: rgba(255, 255, 255, 0.86);
+
+    --peach: #ff9e6d;
+    --peach-light: #ffe0cc;
+    --peach-dark: #f06e3e;
+
+    --lavender: #9f86e6;
+    --lavender-light: #e5dcff;
+    --lavender-dark: #7456c9;
+
+    --mint: #7ad8be;
+    --mint-light: #d7f5ec;
+    --mint-dark: #2ea887;
+
+    --pink: #ff8fb1;
+    --pink-light: #ffd8e4;
+    --pink-dark: #e85887;
+
+    --text-dark: #1d1726;
+    --text-mid: #4e4361;
+    --text-light: #7c7091;
+
+    --border-soft: rgba(29, 23, 38, 0.07);
+    --border-mid: rgba(29, 23, 38, 0.14);
+
+    --gradient-warm: linear-gradient(135deg, #ff9e6d 0%, #ff7597 100%);
+    --gradient-cool: linear-gradient(135deg, #9f86e6 0%, #7ad8be 100%);
+    --gradient-sunset: linear-gradient(135deg, #ff9e6d 0%, #9f86e6 100%);
+    --gradient-mixed: linear-gradient(135deg, #ff9e6d 0%, #9f86e6 52%, #7ad8be 100%);
+
+    --shadow-soft: 0 10px 30px -8px rgba(116, 86, 201, 0.14);
+    --shadow-warm: 0 10px 28px -6px rgba(240, 110, 62, 0.25);
+    --shadow-card: 0 14px 38px -12px rgba(29, 23, 38, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --shadow-hover: 0 22px 48px -12px rgba(29, 23, 38, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Elevated Navbar Pill + Search Hint */
+.nav-pill {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 12px 32px -8px rgba(29, 23, 38, 0.1);
+}
+
+.navbar.scrolled .nav-pill {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 16px 40px -10px rgba(29, 23, 38, 0.14);
+}
+
+.nav-link.active {
+    background: var(--gradient-warm);
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px -4px rgba(240, 110, 62, 0.38);
+}
+
+.nav-search-pill {
+    width: auto !important;
+    padding: 0 12px !important;
+    gap: 8px;
+    border-radius: 999px !important;
+}
+
+.nav-kbd-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(29, 23, 38, 0.06);
+    color: var(--text-mid);
+}
+
+/* Hero Bento & Glassmorphism */
+.hero-main {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(26px) saturate(170%);
+    -webkit-backdrop-filter: blur(26px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 36px;
+    box-shadow: var(--shadow-card);
+}
+
+.mega-title .title-shaped {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.avatar-circle {
+    box-shadow: 0 20px 44px -10px rgba(116, 86, 201, 0.28), inset 0 2px 8px rgba(255, 255, 255, 0.8);
+}
+
+.stat-bubble {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 30px -8px rgba(29, 23, 38, 0.12);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.stat-bubble:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 20px 40px -10px rgba(240, 110, 62, 0.22);
+}
+
+/* Balanced Bento Grid for Hero Bottom Widgets */
+.hero-widgets {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.hero-highlight {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+    box-shadow: var(--shadow-card);
+}
+
+/* Unified Neo-Glass Cards Across Sections */
+.proj-creative,
+.envelope-card,
+.skill-cat-pill,
+.hex-card,
+.node-card,
+.skill-level-card,
+.tool-master,
+.impact-card,
+.reach-tile,
+.faq-item,
+.id-card,
+.quick-facts-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.proj-creative:hover,
+.impact-card:hover,
+.skill-cat-pill:hover,
+.hex-card:hover,
+.node-card:hover,
+.reach-tile:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(255, 158, 109, 0.45);
+}
+
+/* Modern Section Tags */
+.section-tag-new {
+    background: var(--lavender-light);
+    color: var(--lavender-dark);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(116, 86, 201, 0.18);
+}
+
+/* Modern Filter Tabs */
+.pft-btn {
+    border: 1px solid var(--border-soft);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pft-btn.active {
+    background: var(--gradient-warm);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px -4px rgba(240, 110, 62, 0.38);
+}
+
+.footer {
+    background: linear-gradient(180deg, #1d1726 0%, #130e1b 100%);
+    border-top: 1px solid rgba(255, 158, 109, 0.25);
+}
+
+.footer-creative {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+}
+
+@media (max-width: 960px) {
+    .hero-widgets {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .nav-kbd-hint {
+        display: none;
+    }
+    .nav-search-pill {
+        width: 38px !important;
+        padding: 0 !important;
     }
 }
