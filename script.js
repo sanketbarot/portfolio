@@ -43,14 +43,191 @@ function qsa(selector, parent = document) {
 
 
 /* ============================================================
-   1. PAGE LOADER
+   1. ANIMATED LIGHT-THEME WELCOME ENTRY GATE
    ============================================================ */
-window.addEventListener('load', () => {
+const welcomeGate        = document.getElementById('welcomeGate');
+const wgShell            = qs('.wg-shell');
+const welcomeGateForm    = document.getElementById('welcomeGateForm');
+const visitorNameInput   = document.getElementById('visitorNameInput');
+const wgErrorMsg         = document.getElementById('wgErrorMsg');
+const enterPortfolioBtn  = document.getElementById('enterPortfolioBtn');
+const skipGateBtn        = document.getElementById('skipGateBtn');
+const wgLiveVisitorName  = document.getElementById('wgLiveVisitorName');
+const wgLiveVisitorRole  = document.getElementById('wgLiveVisitorRole');
+const wgDotMatrix        = document.getElementById('wgDotMatrix');
+const heroHandwritten    = qs('.hero-handwritten');
+
+let selectedVisitorRole = 'Recruiter';
+
+// Populate 36-cell animated QA Activity Dot Matrix with staggered wave delay
+if (wgDotMatrix) {
+    const levels = [0, 1, 2, 1, 3, 2, 4, 2, 1, 3, 4, 2,
+                    1, 2, 4, 3, 2, 1, 3, 4, 2, 2, 3, 4,
+                    2, 3, 1, 4, 3, 2, 4, 3, 4, 1, 2, 4];
+    wgDotMatrix.innerHTML = levels
+        .map((lvl, idx) => `<span class="wg-dot-cell ${lvl > 0 ? 'lvl-' + lvl : ''}" style="animation-delay:${((idx % 12) * 0.12).toFixed(2)}s"></span>`)
+        .join('');
+}
+
+// Subtle 3D tilt on welcome gate right-panel cards
+const wgCardsStack = qs('.wg-cards-stack');
+if (wgCardsStack && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const wgRight = document.getElementById('wgRightPanel');
+    if (wgRight) {
+        wgRight.addEventListener('mousemove', (e) => {
+            const rect = wgRight.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            wgCardsStack.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+        wgRight.addEventListener('mouseleave', () => {
+            wgCardsStack.style.transform = '';
+        });
+    }
+}
+
+function personalizePortfolio(name, role) {
+    const cleanName = (name || '').trim();
+    if (heroHandwritten) {
+        heroHandwritten.textContent = cleanName
+            ? `Hi ${cleanName}, I'm`
+            : `Hi there, I'm`;
+    }
+    const termBody = document.getElementById('terminalBody');
+    if (termBody && cleanName && !termBody.dataset.personalized) {
+        termBody.dataset.personalized = '1';
+        const p = document.createElement('p');
+        p.className = 't-out t-info';
+        p.textContent = `✓ Welcome ${cleanName}${role ? ' (' + role + ')' : ''}!`;
+        termBody.appendChild(p);
+    }
+}
+
+function openWelcomeGate() {
+    if (!welcomeGate) return;
+    document.body.style.overflow = 'hidden';
+    welcomeGate.classList.remove('gate-hidden');
+    if (wgShell) {
+        wgShell.classList.remove('split-open');
+        setTimeout(() => wgShell.classList.add('split-open'), 750);
+    }
+    if (visitorNameInput) {
+        setTimeout(() => visitorNameInput.focus(), 400);
+    }
+}
+
+function closeWelcomeGate(name, role) {
+    if (!welcomeGate) return;
+    const finalName = (name || '').trim();
+    sessionStorage.setItem('sanket_visitor_name', finalName || 'Guest');
+    sessionStorage.setItem('sanket_visitor_role', role || 'Guest');
+    personalizePortfolio(finalName, role);
+
+    welcomeGate.classList.add('gate-hidden');
+    document.body.style.overflow = '';
+
+    // Trigger cinematic Hero landing animation + re-run hero counters
+    document.body.classList.remove('portfolio-entering');
+    void document.body.offsetWidth;
+    document.body.classList.add('portfolio-entering');
+    qsa('#home [data-count]').forEach(el => {
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        if (!isNaN(target) && typeof animateCounter === 'function') {
+            animateCounter(el, target, 1400);
+        }
+    });
+
     setTimeout(() => {
-        const loader = document.getElementById('pageLoader');
-        if (loader) loader.classList.add('loaded');
-    }, 1200);
-});
+        if (typeof showToast === 'function') {
+            showToast(
+                finalName ? `Welcome, ${finalName}! Enjoy exploring.` : 'Welcome! Exploring as Guest.',
+                'fa-sparkles'
+            );
+        }
+    }, 350);
+}
+
+if (welcomeGate) {
+    const storedName = sessionStorage.getItem('sanket_visitor_name');
+    const storedRole = sessionStorage.getItem('sanket_visitor_role');
+
+    if (storedName) {
+        welcomeGate.classList.add('gate-hidden');
+        document.body.style.overflow = '';
+        personalizePortfolio(storedName === 'Guest' ? '' : storedName, storedRole);
+    } else {
+        openWelcomeGate();
+    }
+
+    // Role chip selection
+    qsa('.wg-role-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            qsa('.wg-role-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            selectedVisitorRole = chip.getAttribute('data-role') || 'Guest';
+            if (wgLiveVisitorRole) wgLiveVisitorRole.textContent = selectedVisitorRole;
+            if (wgShell) wgShell.classList.add('split-open');
+        });
+    });
+
+    // Live preview typing
+    if (visitorNameInput) {
+        visitorNameInput.addEventListener('focus', () => {
+            if (wgShell) wgShell.classList.add('split-open');
+        });
+        visitorNameInput.addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            if (wgLiveVisitorName) {
+                wgLiveVisitorName.textContent = val ? `${val} ✨` : 'You ✨';
+            }
+            if (wgErrorMsg) wgErrorMsg.textContent = '';
+            const wrap = visitorNameInput.closest('.wg-input-wrap');
+            if (wrap) wrap.classList.remove('shake');
+        });
+    }
+
+    // Form submit
+    if (welcomeGateForm) {
+        welcomeGateForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = visitorNameInput ? visitorNameInput.value.trim() : '';
+
+            if (!val) {
+                const wrap = visitorNameInput ? visitorNameInput.closest('.wg-input-wrap') : null;
+                if (wrap) {
+                    wrap.classList.remove('shake');
+                    void wrap.offsetWidth;
+                    wrap.classList.add('shake');
+                }
+                if (wgErrorMsg) wgErrorMsg.textContent = 'Please enter your name to continue (or click Continue as Guest).';
+                if (visitorNameInput) visitorNameInput.focus();
+                return;
+            }
+
+            if (enterPortfolioBtn) {
+                enterPortfolioBtn.classList.add('success');
+                enterPortfolioBtn.innerHTML = `<i class="fa-solid fa-check"></i> <span>Welcome, ${val.replace(/</g, '&lt;')}!</span>`;
+            }
+
+            setTimeout(() => {
+                closeWelcomeGate(val, selectedVisitorRole);
+                setTimeout(() => {
+                    if (enterPortfolioBtn) {
+                        enterPortfolioBtn.classList.remove('success');
+                        enterPortfolioBtn.innerHTML = `<span>Enter Portfolio</span> <i class="fa-solid fa-arrow-right"></i>`;
+                    }
+                }, 600);
+            }, 420);
+        });
+    }
+
+    // Skip as Guest
+    if (skipGateBtn) {
+        skipGateBtn.addEventListener('click', () => {
+            closeWelcomeGate('', 'Guest');
+        });
+    }
+}
 
 
 /* ============================================================
@@ -626,6 +803,10 @@ const commandItems = [
             navigator.clipboard.writeText('sanketbarot3901@gmail.com');
             showToast('Email copied to clipboard!', 'fa-copy');
         }
+    }},
+    { title: 'Replay Welcome Gate', sub: 'Open animated visitor name entry screen', badge: 'Action', icon: 'fa-wand-magic-sparkles', action: () => {
+        sessionStorage.removeItem('sanket_visitor_name');
+        openWelcomeGate();
     }}
 ];
 

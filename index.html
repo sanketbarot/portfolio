@@ -212,14 +212,120 @@
 
 <body>
 
-    <!-- Page Loader -->
-    <div class="page-loader" id="pageLoader">
-        <div class="loader-content">
-            <div class="loader-logo">
-                <img src="assets/favicon/favicon.svg" alt="SB Logo" width="64" height="64">
+    <!-- Animated Light-Theme Entry Gate -->
+    <div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="wgTitle">
+        <div class="wg-shell">
+            <!-- Left Form Stage -->
+            <div class="wg-left">
+                <div class="wg-brand-pill wg-stagger-1">
+                    <img src="assets/favicon/favicon.svg" alt="SB Logo" class="wg-logo" width="48" height="48">
+                </div>
+
+                <div class="wg-heading wg-stagger-2">
+                    <span class="wg-eyebrow">✨ Interactive QA Portfolio</span>
+                    <h2 id="wgTitle">Welcome to Sanket's Space</h2>
+                    <p>Enter your name to personalize your tour and explore 3+ years of QA work.</p>
+                </div>
+
+                <form class="wg-form" id="welcomeGateForm" novalidate>
+                    <div class="wg-role-row wg-stagger-3" role="group" aria-label="Who are you visiting as?">
+                        <button type="button" class="wg-role-chip active" data-role="Recruiter">💼 Recruiter</button>
+                        <button type="button" class="wg-role-chip" data-role="Tech Lead">🧑‍💻 Tech Lead</button>
+                        <button type="button" class="wg-role-chip" data-role="Client">🚀 Client</button>
+                        <button type="button" class="wg-role-chip" data-role="Guest">👋 Guest</button>
+                    </div>
+
+                    <div class="wg-input-wrap wg-stagger-4">
+                        <label for="visitorNameInput" class="sr-only">Your Name</label>
+                        <i class="fa-regular fa-user wg-input-icon"></i>
+                        <input
+                            type="text"
+                            id="visitorNameInput"
+                            placeholder="Enter your name (e.g. Rahul, Priya)..."
+                            autocomplete="name"
+                            maxlength="40"
+                            required
+                        >
+                    </div>
+                    <p class="wg-error-msg" id="wgErrorMsg" aria-live="polite"></p>
+
+                    <button type="submit" class="wg-submit-btn wg-stagger-5" id="enterPortfolioBtn">
+                        <span>Enter Portfolio</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="wg-alt-row wg-stagger-5">
+                    <span>Just browsing?</span>
+                    <button type="button" class="wg-skip-btn" id="skipGateBtn">Continue as Guest</button>
+                </div>
+
+                <div class="wg-footer-meta">
+                    <span>© 2026 Sanket Brahmbhatt</span>
+                    <span>QA Manual Tester • Ahmedabad, IN</span>
+                </div>
             </div>
-            <div class="loader-text">SANKET</div>
-            <div class="loader-bar"><div class="loader-progress"></div></div>
+
+            <!-- Right Animated Preview Stage (slides open on desktop) -->
+            <div class="wg-right" id="wgRightPanel" aria-hidden="true">
+                <div class="wg-aurora-bg">
+                    <span class="wg-orb wg-orb-1"></span>
+                    <span class="wg-orb wg-orb-2"></span>
+                    <span class="wg-orb wg-orb-3"></span>
+                </div>
+
+                <div class="wg-cards-stack">
+                    <!-- Floating Profile & Activity Card -->
+                    <div class="wg-preview-card wg-card-profile">
+                        <div class="wg-pc-top">
+                            <img src="assets/favicon/favicon.svg" alt="SB" width="38" height="38" class="wg-pc-avatar">
+                            <div>
+                                <strong>Sanket Brahmbhatt</strong>
+                                <small><i class="fa-solid fa-location-dot"></i> Ahmedabad, IN • 3+ Yrs QA</small>
+                            </div>
+                            <span class="wg-live-pill"><span class="wg-live-dot"></span> Online</span>
+                        </div>
+
+                        <div class="wg-visitor-preview">
+                            <small>Personalizing tour for</small>
+                            <strong id="wgLiveVisitorName">You ✨</strong>
+                            <span class="wg-visitor-role-tag" id="wgLiveVisitorRole">Recruiter</span>
+                        </div>
+
+                        <div class="wg-activity-label">
+                            <span>QA Test Activity</span>
+                            <span>1,000+ Cases</span>
+                        </div>
+                        <div class="wg-dot-matrix" id="wgDotMatrix"></div>
+                    </div>
+
+                    <!-- Floating Sparkline Metrics Card -->
+                    <div class="wg-preview-card wg-card-chart">
+                        <div class="wg-chart-head">
+                            <div>
+                                <small>Bugs Squashed</small>
+                                <strong>500+</strong>
+                            </div>
+                            <span class="wg-trend-badge">+98% Detection</span>
+                        </div>
+                        <svg class="wg-sparkline" viewBox="0 0 260 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="wgLineGrad" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#ff9e6d"/>
+                                    <stop offset="50%" stop-color="#ff7597"/>
+                                    <stop offset="100%" stop-color="#9f86e6"/>
+                                </linearGradient>
+                                <linearGradient id="wgAreaGrad" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#ff9e6d" stop-opacity="0.28"/>
+                                    <stop offset="100%" stop-color="#ff9e6d" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <path class="wg-spark-area" d="M4 52 C34 48, 48 30, 78 36 C108 42, 122 18, 154 24 C186 30, 206 10, 256 8 L256 64 L4 64 Z" fill="url(#wgAreaGrad)"/>
+                            <path class="wg-spark-path" d="M4 52 C34 48, 48 30, 78 36 C108 42, 122 18, 154 24 C186 30, 206 10, 256 8" stroke="url(#wgLineGrad)" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
